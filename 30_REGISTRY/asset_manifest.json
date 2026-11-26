@@ -3614,6 +3614,30 @@
       "observation": "LAUNCHD_INSTALLED_20261121",
       "captured_at_kst": "2026-11-21T04:11:29+09:00",
       "copy_in_managed_repository": "YES"
+    },
+    {
+      "asset_id": "APP-PLAY-DEPLOY-01",
+      "bytes": 3880,
+      "captured_at_kst": "2026-11-27T08:05:00+09:00",
+      "copy_in_managed_repository": "YES",
+      "managed_local_copy_path": "/Users/yongho/ROUTABL-TechAssets/40_WORKING/play-deploy/PLAY_DEPLOY_PROCEDURE.md",
+      "observation": "VERIFIED_VAULT_REHEARSAL_20261127",
+      "observed_original_path": "/Users/yongho/ROUTABL-TechAssets/40_WORKING/play-deploy/PLAY_DEPLOY_PROCEDURE.md",
+      "sha256": "e8e3bd5b60da4325f8a0f667ed897330c4ee4dac5ebd68bb4b371e9dbd5b16cf",
+      "title": "Google Play 배포 절차 — 출시 키·앱 서명 키 변경(PEPK)·디버그도 출시 키·내부 테스트·자동 업로드(Vault 리허설 검증)",
+      "version": "1.0.0"
+    },
+    {
+      "asset_id": "APP-PLAY-UPLOAD-01",
+      "bytes": 2217,
+      "captured_at_kst": "2026-11-27T08:05:00+09:00",
+      "copy_in_managed_repository": "YES",
+      "managed_local_copy_path": "/Users/yongho/ROUTABL-TechAssets/40_WORKING/play-deploy/play_upload.py",
+      "observation": "VERIFIED_VAULT_REHEARSAL_20261127",
+      "observed_original_path": "/Users/yongho/ROUTABL-TechAssets/40_WORKING/play-deploy/play_upload.py",
+      "sha256": "4d64356dbf638cfc9019dfaa11a50839005ef650e90d6691722fc8d277f8e542",
+      "title": "Play 내부 테스트 자동 업로드 스크립트(서비스 계정 play-publisher, 원본 ~/Digitopia/도구/play_upload.py)",
+      "version": "1.0.0"
     }
   ],
   "unresolved": [
