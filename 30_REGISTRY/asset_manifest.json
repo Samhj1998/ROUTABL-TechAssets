@@ -3638,6 +3638,18 @@
       "sha256": "4d64356dbf638cfc9019dfaa11a50839005ef650e90d6691722fc8d277f8e542",
       "title": "Play 내부 테스트 자동 업로드 스크립트(서비스 계정 play-publisher, 원본 ~/Digitopia/도구/play_upload.py)",
       "version": "1.0.0"
+    },
+    {
+      "asset_id": "NAS-EXTACCESS-CHECK-01",
+      "bytes": 2075,
+      "captured_at_kst": "2026-11-29T17:45:00+09:00",
+      "copy_in_managed_repository": "YES",
+      "managed_local_copy_path": "/Users/yongho/ROUTABL-TechAssets/40_WORKING/nas-network/NAS_EXTERNAL_ACCESS_CHECK.md",
+      "observation": "VERIFIED_LIVE_FIX_20261129",
+      "observed_original_path": "/Users/yongho/ROUTABL-TechAssets/40_WORKING/nas-network/NAS_EXTERNAL_ACCESS_CHECK.md",
+      "sha256": "a0b9b396b174d146196742a5122ddd3f8c3c9bf7728f7045e2e87fc0b151601e",
+      "title": "NAS 외부 접속·공유 링크 안 될 때 점검 순서(DDNS 번호→바깥 문→인증서 이름→링크 종류)",
+      "version": "1.0.0"
     }
   ],
   "unresolved": [
