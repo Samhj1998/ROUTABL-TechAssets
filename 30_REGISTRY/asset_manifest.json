@@ -3662,6 +3662,18 @@
       "sha256": "ad0702ac073853fdd004f069c5e4c47e15b8e811208d78f7a8ae0a44a3cff0ef",
       "title": "AI가 대화형 설치 스크립트 대신 실행할 때 순서(출처 확인→시험 실행→답 미리 정하기→답 넣어 실행→결과 대조)",
       "version": "1.0.0"
+    },
+    {
+      "asset_id": "MAC-PHONEBOX-OPS-01",
+      "bytes": 2231,
+      "captured_at_kst": "2026-12-05T06:12:00+09:00",
+      "copy_in_managed_repository": "YES",
+      "managed_local_copy_path": "/Users/yongho/ROUTABL-TechAssets/40_WORKING/mac-remote/PHONEBOX_OPS.md",
+      "observation": "VERIFIED_LIVE_SETUP_20261205",
+      "observed_original_path": "/Users/yongho/ROUTABL-TechAssets/40_WORKING/mac-remote/PHONEBOX_OPS.md",
+      "sha256": "eb963b15c8611ceccd222312c97ff15bde942be9ce2140e4ffb1cbf42dfa7852",
+      "title": "폰박스 운영 메모(설정 칸 바로 열기 주소, 두 번째 폰 Wi-Fi 페어링, Claude 한도 토큰 만료 대처, 설정 API)",
+      "version": "1.0.0"
     }
   ],
   "unresolved": [
