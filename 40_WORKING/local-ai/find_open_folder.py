@@ -1,7 +1,7 @@
 """
 title: 파일 찾아 폴더 열기
-description: 외장 SSD2TB → Google Drive·내 Mac → NAS 순서로 파일·폴더를 찾아 Finder로 연다(찾기·열기만, 삭제·이동 없음)
-version: 1.1.0
+description: 외장 SSD2TB → NAS → Google Drive·내 Mac 순서로 파일·폴더를 찾아 Finder로 연다(찾기·열기만, 삭제·이동 없음)
+version: 1.2.0
 """
 
 import os
@@ -15,7 +15,7 @@ HOME = os.path.expanduser("~")
 SSD = "/Volumes/SSD2TB"
 SSD_SKIP = {"SteamLibrary", "VMs", "Library", "Applications", "Backups", "ROUTABL-PrivateEncrypted-Archives",
             "DiskSpeedTestTemp931496", ".Spotlight-V100", ".fseventsd", ".Trashes", ".DocumentRevisions-V100"}
-# 3순위: NAS 공유 폴더(연결돼 있을 때만, 시간 제한). 쓰는 공유 폴더 경로를 넣는다
+# 2순위: NAS 공유 폴더(연결돼 있을 때만, 시간 제한). 쓰는 공유 폴더 경로를 넣는다
 NAS_ROOTS = []
 NAS_SECONDS = 20
 SKIP = ("/Library/Caches", "/.Trash", "/node_modules", "/.git/", "/ROUTABL-ChatGPT-Archive/", "/codex-logs/",
@@ -80,8 +80,8 @@ class Tools:
         need = min(2, len(groups))
         tiers = [
             ("외장 SSD2TB", lambda: _walk(SSD, words, SSD_SKIP) if os.path.isdir(SSD) else []),
-            ("Google Drive·내 Mac", lambda: [p for w in sorted(words, key=len, reverse=True)[:2] for p in _mdfind(w)]),
             ("NAS", lambda: [p for r in NAS_ROOTS if os.path.isdir(r) for p in _walk(r, words, seconds=NAS_SECONDS)]),
+            ("Google Drive·내 Mac", lambda: [p for w in sorted(words, key=len, reverse=True)[:2] for p in _mdfind(w)]),
         ]
         for name, search in tiers:
             scored = _rank(search(), groups)
@@ -90,4 +90,4 @@ class Tools:
                 subprocess.run(["open", best] if os.path.isdir(best) else ["open", "-R", best])
                 top = "\n".join(f"- {s[2].replace(HOME, '~')}" for s in scored[:5])
                 return f"[{name}]에서 찾아 Finder로 열었습니다: {best.replace(HOME, '~')}\n\n후보 목록:\n{top}"
-        return f"'{keywords}'에 맞는 파일을 외장 SSD2TB, Google Drive·내 Mac, NAS 순서로 찾았지만 없습니다."
+        return f"'{keywords}'에 맞는 파일을 외장 SSD2TB, NAS, Google Drive·내 Mac 순서로 찾았지만 없습니다."

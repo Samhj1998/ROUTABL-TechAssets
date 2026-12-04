@@ -6,10 +6,11 @@
 - 로컬 AI는 글만 다룬다. **도구(Tools)** = AI가 부르는 짧은 Python 프로그램(손 역할).
 - gemma3는 도구 기능이 없지만 `function_calling: legacy`(LOCALAI-OWUI-01)면 Open WebUI가 대신 골라 실행 → 동작함. 답 문장이 어색하면 qwen3로 교체.
 
-## 검색 순서(저장소 우선순위, 2026-12-05)
+## 검색 순서(저장소 우선순위, 2026-12-05 · v1.1.0)
 1. **외장 SSD2TB** — Spotlight 색인 꺼짐(`mdutil -s` = disabled) → os.walk 직접 훑기, 무거운 폴더(SteamLibrary·VMs·Library·Backups 등) 제외 → 0.4초
-2. **Google Drive·내 Mac** — `mdfind -onlyin ~`
-3. **NAS** — `NAS_ROOTS`에 공유 폴더 경로를 넣었을 때만, 20초 제한
+2. **NAS** — `NAS_ROOTS`에 공유 폴더 경로를 넣었을 때만, 20초 제한(Spotlight 안 됨)
+3. **Google Drive·내 Mac** — `mdfind -onlyin ~`
+- 순서 근거: Digitopia 저장공간 카드 결정(2026-12-05) — SSD·NAS는 실제 물리 저장소, Google Drive는 요금제에 따라 사라질 수 있는 바깥 사본
 - 앞 순위에서 검색어 2개 이상 맞으면 거기서 멈춤. 못 맞추면 아무것도 열지 않고 "없음".
 - 한글 파일명은 NFD/NFC가 섞이므로 비교 전 NFC로 맞춘다. "11월" → `11월, -11, _11` 등 변형도 비교.
 

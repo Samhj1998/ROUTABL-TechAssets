@@ -3713,15 +3713,15 @@
     },
     {
       "asset_id": "LOCALAI-OWUI-TOOL-01",
-      "bytes": 2003,
+      "bytes": 2210,
       "captured_at_kst": "2026-12-05T08:20:00+09:00",
       "copy_in_managed_repository": "YES",
       "managed_local_copy_path": "/Users/yongho/ROUTABL-TechAssets/40_WORKING/local-ai/OPEN_WEBUI_TOOL_FIND_FOLDER.md",
       "observation": "VERIFIED_LIVE_CASE_20261205_OPENWEBUI",
       "observed_original_path": "/Users/yongho/ROUTABL-TechAssets/40_WORKING/local-ai/OPEN_WEBUI_TOOL_FIND_FOLDER.md",
-      "sha256": "82deaf0ffa031c6a6d07e31677b3bba8c17310cc251d22ef6aac6d2844b34a3b",
-      "title": "Open WebUI 도구 붙이기 — 파일 찾아 폴더 열기(SSD2TB→Google Drive·Mac→NAS 순서, 색인 꺼진 외장 디스크 직접 훑기, 화면 없이 등록)",
-      "version": "1.0.0"
+      "sha256": "bad05da3d44e1215402947633afb61f5705dc948fa39ba7b937089473121a66e",
+      "title": "Open WebUI 도구 붙이기 — 파일 찾아 폴더 열기(SSD2TB→NAS→Google Drive·Mac 순서, 색인 꺼진 외장 디스크 직접 훑기, 화면 없이 등록)",
+      "version": "1.1.0"
     }
   ],
   "unresolved": [
