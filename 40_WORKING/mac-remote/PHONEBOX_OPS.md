@@ -7,6 +7,7 @@
   - launchd: ~/Library/LaunchAgents/net.oxog.phonebox.agent.plist
   - 재시작: `launchctl kickstart -k gui/$(id -u)/net.oxog.phonebox.agent`
 - 폰: 노트10(SM-N971N) = USB / S25 Ultra(SM-S938N) = Wi-Fi 페어링. 두 폰이 같은 config(화면 배치)를 공유.
+- 화면 꺼짐(2026-12-05): 시간 야간 모드 끔(night.enabled=false), Mac 꺼짐·잠자기 5분 뒤 어둡게(display.nightWhenUnreachable), 규칙 mac-away-dark = Mac 키보드·마우스 10분 미사용 시 야간 화면(when=idle, value=분, then=night, 만지면 복귀)
 - 첫 화면: 오른쪽 위 음악 칸 대신 Claude 원형 게이지 2개(quotaring, limit 0=5시간 / 1=주간). 되돌리기 원본: config.before-claude-ring.json
 
 ## 설정 칸 바로 열기 (GUI 직접 열기)

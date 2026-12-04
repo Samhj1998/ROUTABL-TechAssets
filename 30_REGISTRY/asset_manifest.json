@@ -3665,15 +3665,15 @@
     },
     {
       "asset_id": "MAC-PHONEBOX-OPS-01",
-      "bytes": 2231,
+      "bytes": 2513,
       "captured_at_kst": "2026-12-05T06:12:00+09:00",
       "copy_in_managed_repository": "YES",
       "managed_local_copy_path": "/Users/yongho/ROUTABL-TechAssets/40_WORKING/mac-remote/PHONEBOX_OPS.md",
       "observation": "VERIFIED_LIVE_SETUP_20261205",
       "observed_original_path": "/Users/yongho/ROUTABL-TechAssets/40_WORKING/mac-remote/PHONEBOX_OPS.md",
-      "sha256": "eb963b15c8611ceccd222312c97ff15bde942be9ce2140e4ffb1cbf42dfa7852",
+      "sha256": "2846c67d3e205bb3e5e95ac546dd0944bb098c92348be7fed3c35dceb3c96f67",
       "title": "폰박스 운영 메모(설정 칸 바로 열기 주소, 두 번째 폰 Wi-Fi 페어링, Claude 한도 토큰 만료 대처, 설정 API)",
-      "version": "1.0.0"
+      "version": "1.1.0"
     }
   ],
   "unresolved": [
