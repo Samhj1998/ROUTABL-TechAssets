@@ -3674,6 +3674,30 @@
       "sha256": "2846c67d3e205bb3e5e95ac546dd0944bb098c92348be7fed3c35dceb3c96f67",
       "title": "폰박스 운영 메모(설정 칸 바로 열기 주소, 두 번째 폰 Wi-Fi 페어링, Claude 한도 토큰 만료 대처, 설정 API)",
       "version": "1.1.0"
+    },
+    {
+      "asset_id": "PY-UV-PIN-01",
+      "bytes": 877,
+      "captured_at_kst": "2026-12-05T07:45:00+09:00",
+      "copy_in_managed_repository": "YES",
+      "managed_local_copy_path": "/Users/yongho/ROUTABL-TechAssets/40_WORKING/local-ai/PY_UV_VERSION_PIN.md",
+      "observation": "VERIFIED_LIVE_CASE_20261205_OPENWEBUI",
+      "observed_original_path": "/Users/yongho/ROUTABL-TechAssets/40_WORKING/local-ai/PY_UV_VERSION_PIN.md",
+      "sha256": "bf18b0e5071c76219faa3bfc4c6259a614200b86179f5f4fb8e8f48a9eeee75a",
+      "title": "Mac Python이 너무 새 버전일 때 uv로 앱 전용 버전만 따로 쓰기(uv tool install --python 3.11)",
+      "version": "1.0.0"
+    },
+    {
+      "asset_id": "LOCALAI-OWUI-01",
+      "bytes": 1683,
+      "captured_at_kst": "2026-12-05T07:45:00+09:00",
+      "copy_in_managed_repository": "YES",
+      "managed_local_copy_path": "/Users/yongho/ROUTABL-TechAssets/40_WORKING/local-ai/OPEN_WEBUI_SETUP.md",
+      "observation": "VERIFIED_LIVE_CASE_20261205_OPENWEBUI",
+      "observed_original_path": "/Users/yongho/ROUTABL-TechAssets/40_WORKING/local-ai/OPEN_WEBUI_SETUP.md",
+      "sha256": "f6246d68162aab98cc4514c5b254d0fb9881aaff7dc3c20c52cced3b5eb0616d",
+      "title": "Open WebUI 설치·실행과 설정은 첫 실행 뒤 DB(config 표)가 우선 — bge-m3 chat·gemma3 tools 에러 해결",
+      "version": "1.0.0"
     }
   ],
   "unresolved": [
