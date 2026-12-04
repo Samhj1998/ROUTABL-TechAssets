@@ -3650,6 +3650,18 @@
       "sha256": "a0b9b396b174d146196742a5122ddd3f8c3c9bf7728f7045e2e87fc0b151601e",
       "title": "NAS 외부 접속·공유 링크 안 될 때 점검 순서(DDNS 번호→바깥 문→인증서 이름→링크 종류)",
       "version": "1.0.0"
+    },
+    {
+      "asset_id": "AI-INSTALL-DRYRUN-01",
+      "bytes": 1631,
+      "captured_at_kst": "2026-12-05T05:55:00+09:00",
+      "copy_in_managed_repository": "YES",
+      "managed_local_copy_path": "/Users/yongho/ROUTABL-TechAssets/40_WORKING/ai_loop/AI_INTERACTIVE_INSTALLER.md",
+      "observation": "VERIFIED_LIVE_CASE_20261205_PHONEBOX",
+      "observed_original_path": "/Users/yongho/ROUTABL-TechAssets/40_WORKING/ai_loop/AI_INTERACTIVE_INSTALLER.md",
+      "sha256": "ad0702ac073853fdd004f069c5e4c47e15b8e811208d78f7a8ae0a44a3cff0ef",
+      "title": "AI가 대화형 설치 스크립트 대신 실행할 때 순서(출처 확인→시험 실행→답 미리 정하기→답 넣어 실행→결과 대조)",
+      "version": "1.0.0"
     }
   ],
   "unresolved": [
