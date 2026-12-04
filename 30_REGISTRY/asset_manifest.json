@@ -3689,14 +3689,38 @@
     },
     {
       "asset_id": "LOCALAI-OWUI-01",
-      "bytes": 1683,
+      "bytes": 2258,
       "captured_at_kst": "2026-12-05T07:45:00+09:00",
       "copy_in_managed_repository": "YES",
       "managed_local_copy_path": "/Users/yongho/ROUTABL-TechAssets/40_WORKING/local-ai/OPEN_WEBUI_SETUP.md",
       "observation": "VERIFIED_LIVE_CASE_20261205_OPENWEBUI",
       "observed_original_path": "/Users/yongho/ROUTABL-TechAssets/40_WORKING/local-ai/OPEN_WEBUI_SETUP.md",
-      "sha256": "f6246d68162aab98cc4514c5b254d0fb9881aaff7dc3c20c52cced3b5eb0616d",
-      "title": "Open WebUI 설치·실행과 설정은 첫 실행 뒤 DB(config 표)가 우선 — bge-m3 chat·gemma3 tools 에러 해결",
+      "sha256": "76d98d35ac08509d0c9f53dd11f3f26622ba57b82e0dd0b86fb072bb0508bcc5",
+      "title": "Open WebUI 설치·자동 실행·권한과 설정은 첫 실행 뒤 DB(config 표)가 우선 — bge-m3 chat·gemma3 tools 에러 해결",
+      "version": "1.1.0"
+    },
+    {
+      "asset_id": "MAC-LAUNCHD-DOCK-01",
+      "bytes": 1352,
+      "captured_at_kst": "2026-12-05T08:20:00+09:00",
+      "copy_in_managed_repository": "YES",
+      "managed_local_copy_path": "/Users/yongho/ROUTABL-TechAssets/40_WORKING/local-ai/MAC_LAUNCHD_DOCK.md",
+      "observation": "VERIFIED_LIVE_CASE_20261205_OPENWEBUI",
+      "observed_original_path": "/Users/yongho/ROUTABL-TechAssets/40_WORKING/local-ai/MAC_LAUNCHD_DOCK.md",
+      "sha256": "b7d533efc54ae48e87bab108091865f7c3b31fd13794fa6c18badfead5d75582",
+      "title": "웹 서비스 상시 실행(LaunchAgent plist)과 주소 여는 Dock 바로가기 앱(osacompile) 만들기",
+      "version": "1.0.0"
+    },
+    {
+      "asset_id": "LOCALAI-OWUI-TOOL-01",
+      "bytes": 2003,
+      "captured_at_kst": "2026-12-05T08:20:00+09:00",
+      "copy_in_managed_repository": "YES",
+      "managed_local_copy_path": "/Users/yongho/ROUTABL-TechAssets/40_WORKING/local-ai/OPEN_WEBUI_TOOL_FIND_FOLDER.md",
+      "observation": "VERIFIED_LIVE_CASE_20261205_OPENWEBUI",
+      "observed_original_path": "/Users/yongho/ROUTABL-TechAssets/40_WORKING/local-ai/OPEN_WEBUI_TOOL_FIND_FOLDER.md",
+      "sha256": "82deaf0ffa031c6a6d07e31677b3bba8c17310cc251d22ef6aac6d2844b34a3b",
+      "title": "Open WebUI 도구 붙이기 — 파일 찾아 폴더 열기(SSD2TB→Google Drive·Mac→NAS 순서, 색인 꺼진 외장 디스크 직접 훑기, 화면 없이 등록)",
       "version": "1.0.0"
     }
   ],
