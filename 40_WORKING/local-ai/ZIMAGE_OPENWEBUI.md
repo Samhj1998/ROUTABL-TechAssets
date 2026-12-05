@@ -25,3 +25,9 @@
 | 그림 대신 파일 찾기 실행 | 그림 도구가 모델에 없음 | draw_image 도구 부착 + 새로고침 |
 | No image model is available | 0.13 새 방식(images.connections) 미등록 | 위 2번 |
 | 메모리 91%·스왑 9GB | qwen3 30B(19GB)+그림(11GB) 동시 상주 | 그림 서버 요청 시만 켜기 |
+
+## v1.1.0 (2026-12-05) 실물 재료 합성 — README 공통 규칙 10
+- 그림 도구 draw_image v3: 실물 대상은 `real_objects`("기아 모하비 검정 | 대구 동성로 거리", 최대 4개)로 받아 ddgs 이미지 검색 → 실사 1장씩 → `mflux-generate-flux2-edit --model flux2-klein-4b -q 8 --image-paths 사진들` 로 배치·합성만 생성(약 1분, 메모리 10GB)
+- 프롬프트에 "image 1 = …" 순서 표시 + "실물 그대로, 장면·빛·구도만 변경, 번호판 비움"
+- 실물이 없는 상상 대상만 Z-Image
+- 시험: 흰색 다마스 + 동성로 실사 2장 → 실물 다마스(전면·DAMAS 표기) 그대로 노을 거리에 합성

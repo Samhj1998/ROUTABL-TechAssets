@@ -3737,15 +3737,15 @@
     },
     {
       "asset_id": "LOCALAI-ZIMAGE-01",
-      "bytes": 2379,
+      "bytes": 3061,
       "captured_at_kst": "2026-12-05T10:40:00+09:00",
       "copy_in_managed_repository": "YES",
       "managed_local_copy_path": "/Users/yongho/ROUTABL-TechAssets/40_WORKING/local-ai/ZIMAGE_OPENWEBUI.md",
       "observation": "VERIFIED_LIVE_CASE_20261205_OPENWEBUI",
       "observed_original_path": "/Users/yongho/ROUTABL-TechAssets/40_WORKING/local-ai/ZIMAGE_OPENWEBUI.md",
-      "sha256": "38269e938609f6ffabdda7c208aeb89c43d8357e44ea3b944679bb5d542eae8d",
-      "title": "Z-Image Studio를 Open WebUI 채팅에 붙이기 — 연결 다리(요청 시만 켜기), 0.13 images.connections, 그림 그리기 도구, 고장 4건",
-      "version": "1.0.0"
+      "sha256": "681656a5dc5ab44442162f4e43a13e1ff5cad020b033c791d0d484c9ac9c187e",
+      "title": "로컬 그림: Z-Image 연결 + 실물 재료 합성(웹 실사 검색 → FLUX.2 Klein 다중 참조) — README 규칙 10",
+      "version": "1.1.0"
     }
   ],
   "unresolved": [
