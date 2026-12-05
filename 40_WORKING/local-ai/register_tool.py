@@ -1,8 +1,9 @@
 import asyncio, os, sys
 
-TOOL_ID = "find_open_folder"
+import sys
+TOOL_ID = sys.argv[1] if len(sys.argv) > 1 else "find_open_folder"
 MODEL_ID = "gemma3:12b"
-SRC = os.path.expanduser("~/.open-webui/tools/find_open_folder.py")
+SRC = os.path.expanduser(f"~/.open-webui/tools/{TOOL_ID}.py")
 
 
 async def main():
@@ -25,13 +26,6 @@ async def main():
     t = await Tools.insert_new_tool(admin.id, form, specs, module=mod)
     print("tool:", bool(t), [s["name"] for s in specs])
 
-    m = await Models.get_model_by_id(MODEL_ID)
-    if m:
-        await Models.delete_model_by_id(MODEL_ID)
-    mf = ModelForm(id=MODEL_ID, base_model_id=None, name=MODEL_ID,
-                   meta=ModelMeta(toolIds=[TOOL_ID]), params=ModelParams(),
-                   access_grants=[{"principal_type": "user", "principal_id": "*", "permission": "read"}])
-    print("model:", bool(await Models.insert_new_model(mf, admin.id)))
 
 
 asyncio.run(main())

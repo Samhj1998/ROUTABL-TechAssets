@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>Label</key><string>com.digitopia.nasindex</string>
+  <key>ProgramArguments</key>
+  <array>
+    <string>/Users/yongho/.local/share/uv/python/cpython-3.11.18-macos-aarch64-none/bin/python3.11</string>
+    <string>/Users/yongho/.open-webui/tools/build_nas_index.py</string>
+  </array>
+  <key>StartCalendarInterval</key>
+  <dict><key>Hour</key><integer>4</integer><key>Minute</key><integer>40</integer></dict>
+  <key>StandardOutPath</key><string>/Users/yongho/.open-webui/nas_index.log</string>
+  <key>StandardErrorPath</key><string>/Users/yongho/.open-webui/nas_index.log</string>
+</dict>
+</plist>

@@ -1,7 +1,7 @@
 """
 title: 파일 찾아 폴더 열기
 description: 외장 SSD2TB → NAS → Google Drive·내 Mac 순서로 파일·폴더를 찾아 Finder로 연다(찾기·열기만, 삭제·이동 없음)
-version: 1.2.0
+version: 1.3.2
 """
 
 import os
@@ -15,9 +15,8 @@ HOME = os.path.expanduser("~")
 SSD = "/Volumes/SSD2TB"
 SSD_SKIP = {"SteamLibrary", "VMs", "Library", "Applications", "Backups", "ROUTABL-PrivateEncrypted-Archives",
             "DiskSpeedTestTemp931496", ".Spotlight-V100", ".fseventsd", ".Trashes", ".DocumentRevisions-V100"}
-# 2순위: NAS 공유 폴더(연결돼 있을 때만, 시간 제한). 쓰는 공유 폴더 경로를 넣는다
-NAS_ROOTS = []
-NAS_SECONDS = 20
+# 2순위: NAS — 네트워크로 훑으면 느려서 매일 04:40 만드는 이름 목록(build_nas_index.py)만 검색
+NAS_INDEX = os.path.join(HOME, ".open-webui", "nas_index.txt")
 SKIP = ("/Library/Caches", "/.Trash", "/node_modules", "/.git/", "/ROUTABL-ChatGPT-Archive/", "/codex-logs/",
         "/20_ORIGINALS/")
 STOP = {"폴더", "파일", "열어줘", "열어", "찾아줘", "찾아", "저장되어", "저장된", "있는", "보여줘", "좀"}
@@ -50,6 +49,14 @@ def _walk(root, words, skip=(), seconds=None):
     return found
 
 
+def _nas(words):
+    try:
+        with open(NAS_INDEX, encoding="utf-8") as f:
+            return [ln.rstrip("\n") for ln in f if not ln.startswith("#") and any(w in os.path.basename(ln.rstrip("\n")) for w in words)]
+    except OSError:
+        return []
+
+
 def _mdfind(q):
     try:
         out = subprocess.run(["mdfind", "-onlyin", HOME, q], capture_output=True, text=True, timeout=20).stdout
@@ -68,11 +75,11 @@ class Tools:
 
     def find_and_open_folder(self, keywords: str) -> str:
         """
-        Find a file or folder on the user's Mac by keywords and open its folder in Finder.
-        Use this whenever the user asks to open, find or show a folder or file.
+        Find a file, folder, movie, video, photo or document stored on the user's Mac, external SSD or NAS, and open it in Finder.
+        Use this whenever the user asks to find, open or show anything they saved (e.g. '태극기 휘날리며 영화 찾아줘', '11월 세금계산서 폴더 열어줘').
         :param keywords: Search words from the request separated by spaces, e.g. "11월 세원텍스 세금계산서"
         """
-        toks = [t for t in re.split(r"\s+", _nfc(keywords).strip()) if t and t not in STOP]
+        toks = [t for t in re.split(r"\s+", _nfc(keywords).strip()) if len(t) >= 2 and t not in STOP]
         if not toks:
             return "검색어가 없습니다."
         groups = [_variants(t) for t in toks]
@@ -80,7 +87,7 @@ class Tools:
         need = min(2, len(groups))
         tiers = [
             ("외장 SSD2TB", lambda: _walk(SSD, words, SSD_SKIP) if os.path.isdir(SSD) else []),
-            ("NAS", lambda: [p for r in NAS_ROOTS if os.path.isdir(r) for p in _walk(r, words, seconds=NAS_SECONDS)]),
+            ("NAS", lambda: _nas(words)),
             ("Google Drive·내 Mac", lambda: [p for w in sorted(words, key=len, reverse=True)[:2] for p in _mdfind(w)]),
         ]
         for name, search in tiers:
