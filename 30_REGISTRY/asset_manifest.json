@@ -3746,6 +3746,18 @@
       "sha256": "681656a5dc5ab44442162f4e43a13e1ff5cad020b033c791d0d484c9ac9c187e",
       "title": "로컬 그림: Z-Image 연결 + 실물 재료 합성(웹 실사 검색 → FLUX.2 Klein 다중 참조) — README 규칙 10",
       "version": "1.1.0"
+    },
+    {
+      "asset_id": "PHONEBOX-CLAUDE-TOKEN-01",
+      "bytes": 1350,
+      "captured_at_kst": "2026-12-06T12:16:00+09:00",
+      "copy_in_managed_repository": "YES",
+      "managed_local_copy_path": "/Users/yongho/ROUTABL-TechAssets/40_WORKING/mac-remote/PHONEBOX_CLAUDE_TOKEN_REFRESH.md",
+      "observation": "VERIFIED_LIVE_CASE_20261206_PHONEBOX",
+      "observed_original_path": "/Users/yongho/.local/bin/claude-token-refresh.sh",
+      "sha256": "8a30f07bfb0828db507d0ab1431bea9713fedb78fc18274131fe62809c64a9b8",
+      "title": "Phone Box Claude 사용량 멈춤: 토큰 만료 시에만 Claude Code 짧은 요청으로 자동 갱신(launchd 30분)",
+      "version": "1.0.0"
     }
   ],
   "unresolved": [
