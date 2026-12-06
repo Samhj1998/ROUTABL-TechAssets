@@ -3758,6 +3758,18 @@
       "sha256": "8a30f07bfb0828db507d0ab1431bea9713fedb78fc18274131fe62809c64a9b8",
       "title": "Phone Box Claude 사용량 멈춤: 토큰 만료 시에만 Claude Code 짧은 요청으로 자동 갱신(launchd 30분)",
       "version": "1.0.0"
+    },
+    {
+      "asset_id": "NAS-SHARESIZE-01",
+      "bytes": 2811,
+      "captured_at_kst": "2026-12-06T12:20:00+09:00",
+      "copy_in_managed_repository": "YES",
+      "managed_local_copy_path": "/Users/yongho/ROUTABL-TechAssets/40_WORKING/nas/NAS_SHARE_SIZE_AND_TIER_BACKUP.md",
+      "observation": "VERIFIED_LIVE_CASE_20261206_NAS_TIER",
+      "observed_original_path": "/Users/yongho/ROUTABL-TechAssets/40_WORKING/nas/NAS_SHARE_SIZE_AND_TIER_BACKUP.md",
+      "sha256": "0a2f30d08c50f121d1320792f1cca7b84ba19c87e77efa4fc1c248f071ce74b0",
+      "title": "NAS 공유폴더 용량 일괄 측정(DSM 로그인 창 JS, DirSize v1) + Hyper Backup Tier 작업 설정(Smart Recycle 필수)",
+      "version": "1.0.0"
     }
   ],
   "unresolved": [
