@@ -1,14 +1,14 @@
 """
 title: 그림 그리기
 description: 실물 재료 원칙(README 규칙 10) — 실물이 있는 대상은 웹에서 실사 사진을 찾아 재료로 쓰고(최대 4장, FLUX.2 Klein) 배치·합성만 생성한다. 실물이 없는 상상 장면만 Z-Image로 그린다.
-version: 3.0.0
+version: 3.4.0
 """
 
 import asyncio, os, time, urllib.request
 
 MFLUX = os.path.expanduser("~/.local/bin/mflux-generate-flux2-edit")
 REF_DIR = os.path.expanduser("~/.open-webui/refs")
-MAX_REFS = 4
+MAX_REFS = 3
 
 
 def _find_reference(query: str, idx: int) -> str | None:
@@ -35,22 +35,37 @@ def _find_reference(query: str, idx: int) -> str | None:
     return None
 
 
+def _free_memory():
+    """메모리 36GB에서 대화 모델(약 22GB)과 그림 모델(약 10GB)이 겹치면 스왑으로 몇 분씩 느려진다.
+    그림을 그리기 전에 Ollama에 올라간 모델을 잠시 내린다(답을 쓸 때 다시 올라옴, 약 10초)."""
+    import json
+    try:
+        ps = json.load(urllib.request.urlopen("http://127.0.0.1:11434/api/ps", timeout=5))
+        for m in ps.get("models", []):
+            body = json.dumps({"model": m["name"], "keep_alive": 0}).encode()
+            urllib.request.urlopen(urllib.request.Request("http://127.0.0.1:11434/api/generate", body,
+                                                          {"Content-Type": "application/json"}), timeout=30).read()
+    except Exception:
+        pass
+
+
 class Tools:
     def __init__(self):
         pass
 
-    async def draw_image(self, prompt: str, real_objects: str = "", size: str = "1024x768", __request__=None,
+    async def draw_image(self, prompt: str, real_objects: str = "", size: str = "1024x768", high_quality: bool = False, __request__=None,
                          __user__=None, __event_emitter__=None, __chat_id__=None, __message_id__=None,
                          __metadata__=None, __event_call__=None) -> str:
         """
         Draw (generate) an image and show it in the chat. Use this whenever the user asks to draw, create, make or generate a picture.
-        RULE: real things are materials, only the arrangement is generated. Every REAL thing in the request (a specific car model,
-        device, product, building, landmark, real place/street) must be listed in real_objects as a Korean web image search query,
-        separated by "|" (max 4), e.g. "기아 모하비 검정 | 다마스 흰색 실사 | 대구 동성로 거리". Leave real_objects empty ONLY for
-        purely imaginary subjects (black hole, spaceship, fantasy).
-        :param prompt: Detailed English description of the final image: arrangement, lighting, mood, style. Refer to the real objects as "the car in image 1", "the van in image 2", "the street in image 3" in the same order as real_objects.
+        RULE: real things are materials, the scene is newly generated. List in real_objects only SPECIFIC real items whose exact
+        look matters (a car model, device, product, a famous landmark building), as Korean web image search queries separated by
+        "|" (max 3), e.g. "기아 모하비 검정 | 다마스 흰색 실사". Do NOT list generic scenery (city street, sky, sunset, road, park):
+        those are generated so the whole picture is one natural photo. Leave empty for purely imaginary subjects.
+        :param prompt: Detailed English description of the NEW scene: action (e.g. driving with motion blur), camera angle, lighting, mood. Refer to the real items as "the vehicle model in image 1", "the SUV model in image 2" in the same order as real_objects.
         :param real_objects: Korean image search queries for each real object, separated by "|" (max 4), or empty
         :param size: WIDTHxHEIGHT, e.g. "1024x768"
+        :param high_quality: true ONLY when the user explicitly asks for high quality (고화질, 고품질, 선명하게, 9B). Slower (about 2 minutes). Default false.
         """
         async def status(msg, done=False):
             if __event_emitter__:
@@ -81,14 +96,24 @@ class Tools:
         except Exception:
             w, h = 1024, 768
         order = "; ".join(f"image {i} = {q}" for i, q in enumerate(found, 1))
-        full_prompt = (f"{prompt} Reference images: {order}. Use the real objects exactly as they appear in the reference "
-                       f"images (same design, shape, color, grille, lights, emblem); only arrange them and change the "
-                       f"scene, lighting and camera. Blank license plates.")
+        full_prompt = (f"A new photograph. {prompt} Reference images: {order}. Keep each real item's identity from its "
+                       f"reference (body shape, front design, lights, colors, lettering) but re-photograph it in the new "
+                       f"scene: new pose, new camera angle, scene lighting and reflections on it, natural shadows, one "
+                       f"coherent realistic photo. Do not copy the backgrounds, poses or camera angles of the reference "
+                       f"images. Blank license plates.")
+        vehicle_words = ("car", "van", "suv", "truck", "vehicle", "bus", "taxi", "차", "다마스", "모하비")
+        if any(v in (prompt + real_objects).lower() for v in vehicle_words):
+            full_prompt += (" Traffic must be realistic for South Korea (right-hand traffic): all vehicles in the same lane "
+                            "face the same direction, vehicles coming toward the camera are in the lanes on the left side "
+                            "of the image, vehicles driving away show their rear and taillights; no vehicle faces against "
+                            "its lane.")
         out = os.path.join(REF_DIR, f"out_{int(time.time())}.png")
-        await status(f"실물 사진 {len(refs)}장을 재료로 합성 중(약 1~2분)")
+        await status("메모리 확보 중(대화 모델 잠시 내림)")
+        await asyncio.to_thread(_free_memory)
+        await status(f"실물 사진 {len(refs)}장을 재료로 합성 중" + ("(고화질 9B, 약 2분)" if high_quality else "(약 40초)"))
         proc = await asyncio.create_subprocess_exec(
-            MFLUX, "--model", "flux2-klein-4b", "-q", "8", "--image-paths", *refs, "--prompt", full_prompt,
-            "--width", str(w), "--height", str(h), "--steps", "6", "--output", out,
+            MFLUX, "--model", ("flux2-klein-9b" if high_quality else "flux2-klein-4b"), "-q", "8", "--image-paths", *refs, "--prompt", full_prompt,
+            "--width", str(w), "--height", str(h), "--steps", "8", "--output", out,
             stdout=asyncio.subprocess.DEVNULL, stderr=asyncio.subprocess.PIPE)
         _, err = await proc.communicate()
         if not os.path.exists(out):

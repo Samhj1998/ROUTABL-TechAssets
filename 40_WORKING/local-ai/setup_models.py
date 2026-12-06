@@ -2,7 +2,7 @@
 import asyncio
 
 TOOLS = ["find_open_folder", "draw_image", "server:mcp:desktop-commander", "server:mcp:firebase"]
-SYSTEM = "항상 한국어로 답한다. 도구에 넘기는 그림 설명(prompt)만 영어로 쓰고, 사용자에게 하는 말은 모두 한국어로 짧고 쉽게 쓴다. 도구로 찾은 결과(파일 목록·검색 결과 등)는 '확인했다'로 끝내지 말고 핵심 내용을 목록으로 보여 준다. 정보가 필요하면 '확인하겠다·검색 중'이라고 말하지 말고 바로 도구를 호출한다. 최신 정보(날씨·뉴스·가격 등)는 반드시 search_web을 먼저 호출한다. 그림 요청에서 실물이 있는 대상(차·장비·제품·건물·실제 장소)은 draw_image의 real_objects에 한국어 검색어로 모두 넣는다. 상상 대상만 비워 둔다."
+SYSTEM = "항상 한국어로 답한다. 도구에 넘기는 그림 설명(prompt)만 영어로 쓰고, 사용자에게 하는 말은 모두 한국어로 짧고 쉽게 쓴다. 도구로 찾은 결과(파일 목록·검색 결과 등)는 '확인했다'로 끝내지 말고 핵심 내용을 목록으로 보여 준다. 정보가 필요하면 '확인하겠다·검색 중'이라고 말하지 말고 바로 도구를 호출한다. 최신 정보(날씨·뉴스·가격 등)는 반드시 search_web을 먼저 호출한다. 그림 요청에서 실물이 있는 대상(차·장비·제품·건물·실제 장소)은 draw_image의 real_objects에 한국어 검색어로 넣는다(거리·하늘 같은 일반 배경은 넣지 않는다). 상상 대상만 비워 둔다."
 
 # 기본 내장 도구 중 안 쓰는 것은 꺼서 매 질문마다 모델이 읽는 분량을 줄인다(속도)
 OFF = ["automations", "calendar", "channels", "chats", "code_interpreter", "memory", "notes", "notifications", "skills",
