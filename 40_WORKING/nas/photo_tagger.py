@@ -12,16 +12,29 @@ import sys, os, json, base64, hashlib, sqlite3, subprocess, tempfile, time, urll
 DB = "/Volumes/SSD2TB/태그장부/photo_tags.db"
 MODEL = "qwen3-vl:30b-a3b-instruct"
 EXT = {".jpg", ".jpeg", ".png", ".heic", ".webp"}
+VER = 2
+OCR_BIN = os.path.join(os.path.dirname(os.path.abspath(__file__)), "ocr")
 PROMPT = ("이 사진을 보고 한국어로 JSON만 답하세요. 형식: "
-          '{"설명": "무엇이 어디서 무엇을 하는지 한두 문장", "태그": ["사물","장소","사람수","상황", ...최대 10개]}. '
-          "글자가 보이면 중요한 글자도 태그에 넣으세요.")
+          '{"설명": "보이는 것을 사실대로 한두 문장", "태그": ["사물","장소","상황","화면 제목" ...최대 10개]}. '
+          "규칙: 보이지 않는 것은 추측하지 마세요(서비스 종류·직업·나이·관계를 지어내지 말 것). "
+          "숫자는 화면에 적힌 이름과 함께 그대로 쓰세요(예: '시간당 23,541원'). "
+          "아래 '사진 속 글자'는 정확히 인식된 글자이니 해석은 이것을 근거로만 하세요.")
 
 def db():
     c = sqlite3.connect(DB)
     c.execute("""CREATE TABLE IF NOT EXISTS photos(fp TEXT, path TEXT PRIMARY KEY, size INT, mtime REAL,
                  desc TEXT, tags TEXT, model TEXT, tagged_at TEXT)""")
     c.execute("CREATE INDEX IF NOT EXISTS i_fp ON photos(fp)")
+    cols = [r[1] for r in c.execute("PRAGMA table_info(photos)")]
+    if "ocr" not in cols: c.execute("ALTER TABLE photos ADD COLUMN ocr TEXT")
+    if "ver" not in cols: c.execute("ALTER TABLE photos ADD COLUMN ver INT DEFAULT 1")
     return c
+
+def ocr(p):
+    try:
+        return subprocess.run([OCR_BIN, p], capture_output=True, text=True, timeout=60).stdout.strip()
+    except Exception:
+        return ""
 
 def fingerprint(p):
     h = hashlib.sha256()
@@ -35,13 +48,14 @@ def small_jpeg(p):
                    stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, check=True)
     return t
 
-def ask_ai(p):
+def ask_ai(p, text):
     t = small_jpeg(p)
     try:
         img = base64.b64encode(open(t, "rb").read()).decode()
     finally:
         os.remove(t)
-    body = json.dumps({"model": MODEL, "prompt": PROMPT, "images": [img], "stream": False,
+    prompt = PROMPT + ("\n사진 속 글자:\n" + text[:1500] if text else "\n사진 속 글자: 없음")
+    body = json.dumps({"model": MODEL, "prompt": prompt, "images": [img], "stream": False,
                        "format": "json", "options": {"temperature": 0.2}}).encode()
     r = urllib.request.urlopen(urllib.request.Request("http://127.0.0.1:11434/api/generate", body,
                                {"Content-Type": "application/json"}), timeout=300)
@@ -59,20 +73,26 @@ def cmd_tag(folder, limit):
     for p in files:
         if limit and new >= limit: break
         st = os.stat(p)
-        row = c.execute("SELECT size, mtime FROM photos WHERE path=?", (p,)).fetchone()
-        if row and row[0] == st.st_size and abs(row[1] - st.st_mtime) < 1: done += 1; continue
+        row = c.execute("SELECT size, mtime, ver, ocr FROM photos WHERE path=?", (p,)).fetchone()
+        if row and row[0] == st.st_size and abs(row[1] - st.st_mtime) < 1:
+            is_shot = "screenshot" in os.path.basename(p).lower()
+            if (row[2] or 1) >= VER or (not is_shot and row[3] is not None):
+                done += 1; continue
+            if not is_shot:   # 사진: 태그 유지, 글자만 보강
+                c.execute("UPDATE photos SET ocr=? WHERE path=?", (ocr(p), p)); c.commit(); done += 1; continue
         fp = fingerprint(p)
-        same = c.execute("SELECT desc, tags, model, tagged_at FROM photos WHERE fp=? AND desc IS NOT NULL", (fp,)).fetchone()
+        same = c.execute("SELECT desc, tags, model, tagged_at, ocr, ver FROM photos WHERE fp=? AND desc IS NOT NULL AND ver>=? AND path<>?", (fp, VER, p)).fetchone()
         if same:   # 옮겨졌거나 중복 — 태그 재사용, 경로만 기록
-            c.execute("INSERT OR REPLACE INTO photos VALUES(?,?,?,?,?,?,?,?)", (fp, p, st.st_size, st.st_mtime, *same))
+            c.execute("INSERT OR REPLACE INTO photos VALUES(?,?,?,?,?,?,?,?,?,?)", (fp, p, st.st_size, st.st_mtime, *same))
             moved += 1; c.commit(); continue
         t0 = time.time()
+        text = ocr(p)
         try:
-            desc, tags = ask_ai(p)
+            desc, tags = ask_ai(p, text)
         except Exception as e:
             print(f"  실패 {p}: {e}"); continue
-        c.execute("INSERT OR REPLACE INTO photos VALUES(?,?,?,?,?,?,?,?)",
-                  (fp, p, st.st_size, st.st_mtime, desc, json.dumps(tags, ensure_ascii=False), MODEL, time.strftime("%F %T")))
+        c.execute("INSERT OR REPLACE INTO photos VALUES(?,?,?,?,?,?,?,?,?,?)",
+                  (fp, p, st.st_size, st.st_mtime, desc, json.dumps(tags, ensure_ascii=False), MODEL, time.strftime("%F %T"), text, VER))
         c.commit(); new += 1
         print(f"[{new}] {os.path.basename(p)} ({time.time()-t0:.1f}s) {desc} | {', '.join(tags)}")
     # 사라진 경로 정리(파일이 옮겨져 이제 없는 주소)
@@ -82,8 +102,8 @@ def cmd_tag(folder, limit):
     print(f"새로 태그 {new} · 이미 있음 {done} · 지문으로 재연결 {moved} · 사라진 주소 정리 {len(gone)}")
 
 def cmd_find(words):
-    c = db(); q = " AND ".join(["(desc LIKE ? OR tags LIKE ?)"] * len(words))
-    args = [x for w in words for x in (f"%{w}%", f"%{w}%")]
+    c = db(); q = " AND ".join(["(desc LIKE ? OR tags LIKE ? OR ocr LIKE ?)"] * len(words))
+    args = [x for w in words for x in (f"%{w}%",) * 3]
     for path, desc, tags in c.execute(f"SELECT path, desc, tags FROM photos WHERE {q} ORDER BY mtime DESC LIMIT 50", args):
         print(f"{path}\n   {desc} | {', '.join(json.loads(tags or '[]'))}")
 
