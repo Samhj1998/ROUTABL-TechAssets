@@ -3782,6 +3782,18 @@
       "sha256": "f60bd9befcb5132b78c55231ed73eb2c5f448db80aa63c34d8ee70c0681a9490",
       "title": "외장 HDD 날짜별 스냅샷 백업 아이콘(rsync 3.x --link-dest, 끊긴 SMB 자동 재연결, [#]recycle 제외)",
       "version": "1.0.0"
+    },
+    {
+      "asset_id": "MEDIA-TAGLEDGER-01",
+      "bytes": 1290,
+      "captured_at_kst": "2026-12-07T13:12:00+09:00",
+      "copy_in_managed_repository": "YES",
+      "managed_local_copy_path": "/Users/yongho/ROUTABL-TechAssets/40_WORKING/nas/PHOTO_TAG_LEDGER.md",
+      "observation": "VERIFIED_LIVE_CASE_20261207_PHOTO_PILOT20",
+      "observed_original_path": "/Users/yongho/Digitopia/도구/사진태그/tagger.py",
+      "sha256": "0f0c35d1ce18b006623bedcb03a1c61952f72cd94aa437a0c63e9da803698ba9",
+      "title": "지문(SHA-256) 기반 사진 태그 장부 — 로컬 비전 AI 설명·태그, 원본 불변, 옮겨도 재연결, 중복 찾기",
+      "version": "1.0.0"
     }
   ],
   "unresolved": [
