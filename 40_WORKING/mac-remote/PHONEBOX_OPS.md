@@ -24,6 +24,7 @@
 - 한도 확인: `curl -s http://127.0.0.1:8765/api/quotas`
 
 ## 고장 대처
-- Claude 한도 안 보임 + /api/quotas에 "Token expired" → Claude Code 로그인 만료. Mac에서 `claude` 한 번 실행(약 1분 뒤 반영).
+- Claude 한도 안 보임 + /api/quotas에 "Token expired" → Claude Code 로그인 만료. Mac에서 `claude` 한 번 실행(약 1분 뒤 반영). 보통은 PHONEBOX-CLAUDE-TOKEN-01이 30분 안에 자동 처리.
+- "No Claude Code sign-in" → 로그아웃. `claude auth login` 후 브라우저 승인(감시 장치가 알림·로그인 창을 띄워 줌).
 - 폰박스는 Claude Code 로그인 열쇠(키체인 "Claude Code-credentials")를 읽기 전용으로 써서 api.anthropic.com/api/oauth/usage(비공식)로만 보냄 → 예고 없이 막힐 수 있음.
 - 제거: `curl -fsSL https://raw.githubusercontent.com/ersinkoc/phonebox/main/scripts/uninstall.sh | bash -s -- [--purge] [--apk]`

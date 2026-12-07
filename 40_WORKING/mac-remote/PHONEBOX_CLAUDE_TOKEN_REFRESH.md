@@ -13,6 +13,7 @@ Phone Box 에이전트(~/Library/Application Support/PhoneBox)는 Claude Code의
 - 스크립트 ~/.local/bin/claude-token-refresh.sh (사본: claude-token-refresh.sh)
 - 등록 ~/Library/LaunchAgents/com.digitopia.claude-token-refresh.plist (30분마다, 로그인 시 실행)
 - 동작: /api/quotas 에러에 "expired"가 있을 때만 `claude -p "reply ok" --model haiku` 1회 → 토큰 갱신. 정상이면 아무것도 안 함.
+- 로그아웃(에러 "No Claude Code sign-in", 2026-12-08 추가): 자동 복구 불가 → Mac 알림 + 터미널에 `claude auth login` 창을 **한 번만** 띄움(표시 파일 ~/Library/Logs/claude-signin-alerted, 정상 복귀 시 자동 삭제). 사용자는 브라우저에서 승인만.
 - 기록 ~/Library/Logs/claude-token-refresh.log (갱신한 때만 한 줄)
 
 ## 끄기
@@ -20,3 +21,6 @@ launchctl bootout gui/$(id -u)/com.digitopia.claude-token-refresh
 
 ## 검증(2026-12-06)
 수동 갱신 직후 Phone Box 30%/14% ↔ 설정 화면 26%/13%(작업분 차이) 일치. 사용자 폰 화면 확인 완료.
+
+## 사례(2026-12-08)
+로그인 자체가 풀려(claude auth status: loggedIn false) 36시간 값 멈춤. 기존 장치는 "expired"만 감시해 무반응 → 로그아웃 분기 추가. 원인(로그아웃 계기)은 미확인.
