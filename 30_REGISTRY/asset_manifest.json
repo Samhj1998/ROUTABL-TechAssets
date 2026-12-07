@@ -3770,6 +3770,18 @@
       "sha256": "0a2f30d08c50f121d1320792f1cca7b84ba19c87e77efa4fc1c248f071ce74b0",
       "title": "NAS 공유폴더 용량 일괄 측정(DSM 로그인 창 JS, DirSize v1) + Hyper Backup Tier 작업 설정(Smart Recycle 필수)",
       "version": "1.0.0"
+    },
+    {
+      "asset_id": "NAS-EXTSNAP-01",
+      "bytes": 1472,
+      "captured_at_kst": "2026-12-07T10:55:00+09:00",
+      "copy_in_managed_repository": "YES",
+      "managed_local_copy_path": "/Users/yongho/ROUTABL-TechAssets/40_WORKING/nas/EXT_RSYNC_SNAPSHOT.md",
+      "observation": "VERIFIED_LIVE_CASE_20261207_TOSHIBA2TB",
+      "observed_original_path": "/Users/yongho/Desktop/Tier1 외장백업.command",
+      "sha256": "f60bd9befcb5132b78c55231ed73eb2c5f448db80aa63c34d8ee70c0681a9490",
+      "title": "외장 HDD 날짜별 스냅샷 백업 아이콘(rsync 3.x --link-dest, 끊긴 SMB 자동 재연결, [#]recycle 제외)",
+      "version": "1.0.0"
     }
   ],
   "unresolved": [
