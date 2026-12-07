@@ -1,6 +1,6 @@
 {
   "schema_version": "0.37",
-  "captured_at_kst": "2026-11-13T02:35:32+09:00",
+  "captured_at_kst": "2026-12-08T08:40:00+09:00",
   "scope": "TI01_3TIER_IMPORTANCE_RECOVERY_GOVERNANCE_ABOVE_VI01",
   "registry_mode": "local-only security classification and search metadata",
   "existing_index_baseline": {
@@ -3665,15 +3665,15 @@
     },
     {
       "asset_id": "MAC-PHONEBOX-OPS-01",
-      "bytes": 2513,
-      "captured_at_kst": "2026-12-05T06:12:00+09:00",
+      "bytes": 2723,
+      "captured_at_kst": "2026-12-08T08:40:00+09:00",
       "copy_in_managed_repository": "YES",
       "managed_local_copy_path": "/Users/yongho/ROUTABL-TechAssets/40_WORKING/mac-remote/PHONEBOX_OPS.md",
       "observation": "VERIFIED_LIVE_SETUP_20261205",
       "observed_original_path": "/Users/yongho/ROUTABL-TechAssets/40_WORKING/mac-remote/PHONEBOX_OPS.md",
-      "sha256": "2846c67d3e205bb3e5e95ac546dd0944bb098c92348be7fed3c35dceb3c96f67",
+      "sha256": "c91164d43375778477314b9d76f36db4146baffa7180775e15bfa8b1c3cb133c",
       "title": "폰박스 운영 메모(설정 칸 바로 열기 주소, 두 번째 폰 Wi-Fi 페어링, Claude 한도 토큰 만료 대처, 설정 API)",
-      "version": "1.1.0"
+      "version": "1.2.0"
     },
     {
       "asset_id": "PY-UV-PIN-01",
@@ -3749,15 +3749,15 @@
     },
     {
       "asset_id": "PHONEBOX-CLAUDE-TOKEN-01",
-      "bytes": 1350,
-      "captured_at_kst": "2026-12-06T12:16:00+09:00",
+      "bytes": 1878,
+      "captured_at_kst": "2026-12-08T08:40:00+09:00",
       "copy_in_managed_repository": "YES",
       "managed_local_copy_path": "/Users/yongho/ROUTABL-TechAssets/40_WORKING/mac-remote/PHONEBOX_CLAUDE_TOKEN_REFRESH.md",
-      "observation": "VERIFIED_LIVE_CASE_20261206_PHONEBOX",
+      "observation": "VERIFIED_LIVE_CASE_20261208_SIGNOUT",
       "observed_original_path": "/Users/yongho/.local/bin/claude-token-refresh.sh",
-      "sha256": "8a30f07bfb0828db507d0ab1431bea9713fedb78fc18274131fe62809c64a9b8",
-      "title": "Phone Box Claude 사용량 멈춤: 토큰 만료 시에만 Claude Code 짧은 요청으로 자동 갱신(launchd 30분)",
-      "version": "1.0.0"
+      "sha256": "f25376008b40f6c87faf583a400b1e3d9a19c36d3cd577db1879de0fdad32f29",
+      "title": "Phone Box Claude 사용량 멈춤: 토큰 만료는 자동 갱신, 로그아웃은 알림+로그인 창(launchd 30분)",
+      "version": "1.1.0"
     },
     {
       "asset_id": "NAS-SHARESIZE-01",
@@ -3805,6 +3805,18 @@
       "observed_original_path": "/Users/yongho/ROUTABL-ChatGPT-Archive/도구/build_v04.py",
       "sha256": "26a90e9d662cbcc30dc5c22ba76d26d658d305bbb438ba88805a7c84aa355639",
       "title": "ChatGPT 내보내기 → 대화 아카이브 뷰어 V04 생성기 — 프로젝트 ID 대조, Markdown, GenUI(box·badge·button) 카드·복사 버튼 변환, 원래 채팅 열기 고정 버튼",
+      "version": "1.0.0"
+    },
+    {
+      "asset_id": "WATCH-ALERT-OPENFIX-01",
+      "bytes": 2136,
+      "captured_at_kst": "2026-12-08T08:40:00+09:00",
+      "copy_in_managed_repository": "YES",
+      "managed_local_copy_path": "/Users/yongho/ROUTABL-TechAssets/40_WORKING/mac-remote/WATCHDOG_ALERT_OPEN_FIX.md",
+      "observation": "PATTERN_FROM_CASE_20261208_PHONEBOX",
+      "observed_original_path": "/Users/yongho/ROUTABL-TechAssets/40_WORKING/mac-remote/WATCHDOG_ALERT_OPEN_FIX.md",
+      "sha256": "40f40ba3aed116a8dc0215630e23610c336b512315ac5743fe17b2495251b34a",
+      "title": "감시 장치 패턴: 자동 복구 불가 고장은 Mac 알림+고칠 창 미리 열기(한 번만, 표시 파일)",
       "version": "1.0.0"
     }
   ],
