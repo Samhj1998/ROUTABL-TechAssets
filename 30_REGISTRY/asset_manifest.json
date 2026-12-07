@@ -3794,6 +3794,18 @@
       "sha256": "0f0c35d1ce18b006623bedcb03a1c61952f72cd94aa437a0c63e9da803698ba9",
       "title": "지문(SHA-256) 기반 사진 태그 장부 — 로컬 비전 AI 설명·태그, 원본 불변, 옮겨도 재연결, 중복 찾기",
       "version": "1.0.0"
+    },
+    {
+      "asset_id": "ARCHIVE-CHATGPT-V04-01",
+      "bytes": 2392,
+      "captured_at_kst": "2026-12-08T07:50:00+09:00",
+      "copy_in_managed_repository": "YES",
+      "managed_local_copy_path": "/Users/yongho/ROUTABL-TechAssets/40_WORKING/chat-archive/CHATGPT_ARCHIVE_V04_BUILD.md",
+      "observation": "VERIFIED_LIVE_CASE_20261208_EXPORT_1206_398CHATS",
+      "observed_original_path": "/Users/yongho/ROUTABL-ChatGPT-Archive/도구/build_v04.py",
+      "sha256": "26a90e9d662cbcc30dc5c22ba76d26d658d305bbb438ba88805a7c84aa355639",
+      "title": "ChatGPT 내보내기 → 대화 아카이브 뷰어 V04 생성기 — 프로젝트 ID 대조, Markdown, GenUI(box·badge·button) 카드·복사 버튼 변환, 원래 채팅 열기 고정 버튼",
+      "version": "1.0.0"
     }
   ],
   "unresolved": [
