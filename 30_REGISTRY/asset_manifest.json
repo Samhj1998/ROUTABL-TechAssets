@@ -3818,6 +3818,18 @@
       "sha256": "40f40ba3aed116a8dc0215630e23610c336b512315ac5743fe17b2495251b34a",
       "title": "감시 장치 패턴: 자동 복구 불가 고장은 Mac 알림+고칠 창 미리 열기(한 번만, 표시 파일)",
       "version": "1.0.0"
+    },
+    {
+      "asset_id": "BACKUP-TIMEMACHINE-NAS-01",
+      "bytes": 2398,
+      "captured_at_kst": "2026-12-09T13:50:00+09:00",
+      "copy_in_managed_repository": "YES",
+      "managed_local_copy_path": "/Users/yongho/ROUTABL-TechAssets/40_WORKING/nas/MAC_TIMEMACHINE_TO_NAS.md",
+      "observation": "VERIFIED_LIVE_CASE_20261209_TMUTIL_DESTINATION_AND_EXCLUSIONS",
+      "observed_original_path": "smb://pyh1772@192.168.0.4/TimeMachine",
+      "sha256": "6400ea731b53dfba990ec48a18415c87b09bdda69f20bca5613d1318d5280e7b",
+      "title": "Mac Time Machine → Synology NAS — 외장 SSD 포함·제외 목록, tmutil 확인, 복원 원칙 주의",
+      "version": "1.0.0"
     }
   ],
   "unresolved": [
