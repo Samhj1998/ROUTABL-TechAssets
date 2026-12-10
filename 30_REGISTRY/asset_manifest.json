@@ -3830,6 +3830,18 @@
       "sha256": "6400ea731b53dfba990ec48a18415c87b09bdda69f20bca5613d1318d5280e7b",
       "title": "Mac Time Machine → Synology NAS — 외장 SSD 포함·제외 목록, tmutil 확인, 복원 원칙 주의",
       "version": "1.0.0"
+    },
+    {
+      "asset_id": "MAC-ADB-GUIPATH-01",
+      "bytes": 1354,
+      "captured_at_kst": "2026-12-10T23:20:00+09:00",
+      "copy_in_managed_repository": "YES",
+      "managed_local_copy_path": "/Users/yongho/ROUTABL-TechAssets/40_WORKING/mac/MAC_GUI_APP_ADB_PATH.md",
+      "observation": "VERIFIED_LIVE_CASE_20261210_SIDESCREEN_ADB_REVERSE",
+      "observed_original_path": "/opt/homebrew/bin/adb -> ~/Library/Android/sdk/platform-tools/adb",
+      "sha256": "f3624cbb747d5b116a1eb158d160307a21ccef08477d06da1fc94d908e95783c",
+      "title": "Mac GUI 앱이 adb를 못 찾을 때 — /opt/homebrew/bin 링크, USB 디버깅, 권한 창 바로 열기",
+      "version": "1.0.0"
     }
   ],
   "unresolved": [
