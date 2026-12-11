@@ -229,11 +229,56 @@ def claude_segments(message: dict) -> tuple[str, list[tuple[str, str]], list[str
             value = raw if isinstance(raw, str) else "[구조화된 기록]"
             folded.append((typ, value[:500]))
         elif typ in {"image", "document"}:
-            files.append(str(item.get("name") or item.get("filename") or typ))
+            files.append((typ, str(item.get("name") or item.get("filename") or "")))
+    images = sum(1 for k, _ in files if k == "image")
     for item in (message.get("attachments") or []) + (message.get("files") or []):
-        files.append(str(item.get("name") or item.get("file_name") or item.get("filename") or "파일"))
+        name = str(item.get("name") or item.get("file_name") or item.get("filename") or "파일")
+        if images and is_image(name): images -= 1; continue  # 같은 사진이 image 블록과 files에 두 번 나오는 경우
+        files.append(("file", name))
     return "\n".join(text).strip() or str(message.get("text") or "").strip(), folded, files
 
+
+
+# 2026-12-11: Claude 내보내기에는 올린 사진·파일 원본이 없다 → 자리 카드 + Mac 캡처 폴더에서 시각으로 짝 찾기
+SHOT_DIR = Path("/Volumes/SSD2TB/스크린샷")
+SHOT_WINDOW = 600  # 메시지 보낸 시각 10분 전까지 찍은 캡처
+SHOTS: list[tuple[float, Path]] = []
+USED_SHOTS: set[Path] = set()
+OUT_DIR: Path | None = None
+
+
+def load_shots() -> None:
+    zone = dt.timezone(dt.timedelta(hours=9))
+    if not SHOT_DIR.is_dir(): return
+    for f in SHOT_DIR.iterdir():
+        if not is_image(f.name): continue
+        m = re.search(r"(\d{4})-(\d\d)-(\d\d) (오전|오후) (\d{1,2})\.(\d\d)\.(\d\d)", f.name)
+        if m:
+            y, mo, d, ap, h, mi, se = m.groups(); h = int(h) % 12 + (12 if ap == "오후" else 0)
+            ts = dt.datetime(int(y), int(mo), int(d), h, int(mi), int(se), tzinfo=zone).timestamp()
+        else:
+            ts = f.stat().st_mtime
+        SHOTS.append((ts, f))
+    SHOTS.sort()
+
+
+def claude_files_html(files: list[tuple[str, str]], message: dict, who: str) -> str:
+    out, sent = "", iso_timestamp(message.get("created_at"))
+    for kind, name in files:
+        shot = None
+        if kind == "image" and who == "나" and OUT_DIR is not None:
+            cands = [(sent - ts, f) for ts, f in SHOTS if 0 <= sent - ts <= SHOT_WINDOW and f not in USED_SHOTS]
+            if cands: shot = min(cands)[1]; USED_SHOTS.add(shot)
+        if shot is not None:
+            target = OUT_DIR / "assets" / "claude-shots" / shot.name
+            target.parent.mkdir(parents=True, exist_ok=True); shutil.copy2(shot, target)
+            href = "../assets/claude-shots/" + html.escape(shot.name, quote=True)
+            out += '<div class="attachment-area"><a class="attachment-card" href="' + href + '" target="_blank" rel="noopener"><img loading="lazy" src="' + href + '" alt="캡처"><span class="attachment-label">캡처 연결(시각으로 추정) · ' + html.escape(shot.name) + "</span></a></div>"
+        elif kind == "image":
+            out += '<div class="claude-file">📷 사진 1장 · Claude 내보내기에 원본 없음' + (" · " + html.escape(name) if name else "") + "</div>"
+        else:
+            out += '<div class="claude-file">📎 ' + html.escape(name or "파일") + " · 원본 없음</div>"
+    return out
 
 def claude_page_html(conv: dict) -> tuple[str, int, int]:
     cid, title = str(conv.get("uuid") or ""), str(conv.get("name") or "(제목 없음)")
@@ -246,7 +291,7 @@ def claude_page_html(conv: dict) -> tuple[str, int, int]:
         body = '<section class="message ' + ("user" if who == "나" else "assistant") + '"><div class="message-head"><span class="who">' + who + '</span><span class="source-badge source-claude">Claude</span><span class="time">' + html.escape(kst(iso_timestamp(message.get("created_at")))) + '</span></div><div class="message-content markdown-body">' + rendered + '</div>'
         for typ, value in folded:
             body += '<details class="claude-detail"><summary>' + html.escape(typ) + '</summary><pre>' + html.escape(value) + '</pre></details>'
-        for filename in files: body += '<div class="thought-note">첨부(원본 없음): ' + html.escape(filename) + '</div>'
+        body += claude_files_html(files, message, who)
         blocks.append(body + "</section>")
     doc = """<!doctype html><html lang=\"ko\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><meta name=\"referrer\" content=\"no-referrer\"><meta http-equiv=\"Content-Security-Policy\" content=\"default-src 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; script-src 'self'; connect-src 'none'; base-uri 'none'; object-src 'none'; form-action 'none'\"><title>{title}</title><link rel=\"stylesheet\" href=\"../style.css\"><link rel=\"stylesheet\" href=\"../project-style.css\"><link rel=\"stylesheet\" href=\"../v03-style.css\"><link rel=\"stylesheet\" href=\"../v04-style.css\"><link rel=\"stylesheet\" href=\"../archive-fix.css\"></head><body><a class=\"open-original\" href=\"https://claude.ai/chat/{cid}\" target=\"_blank\" rel=\"noopener\">Claude에서 이 채팅 열기 ↗</a><div class=\"topbar\"><a class=\"brand\" href=\"../index.html\">ROUTABL <span>Archive</span><small>Claude 내보내기</small></a><a class=\"toplink\" href=\"../index.html\">← 대화 목록</a><a class=\"toplink\" href=\"https://claude.ai/chat/{cid}\" target=\"_blank\" rel=\"noopener\">원래 채팅 열기</a></div><main><a class=\"back\" href=\"../index.html\">← 전체 대화로 돌아가기</a><header class=\"chat-header\"><div class=\"eyebrow\">대화 원문 · <span class=\"source-badge source-claude\">Claude</span> · {date}</div><h1>{title}</h1><div class=\"chips\"><span class=\"pill\">메시지 {count}건</span></div><div class=\"muted\">원본 ID: {cid}</div></header>{body}</main></body></html>""".format(title=html.escape(title), cid=html.escape(cid, quote=True), date=kst(iso_timestamp(conv.get("updated_at"))), count=len(conv.get("chat_messages") or []), body="".join(blocks))
     return doc, len(conv.get("chat_messages") or []), markdown
@@ -271,6 +316,7 @@ def main() -> None:
     export_date = kst(max(c.get("update_time") or 0 for c in conversations)).split(" ")[0]
     records, search, copied, attachment_count, markdown_pages = {}, [], set(), 0, 0
     output.mkdir(parents=True, exist_ok=True); (output / "chats").mkdir(exist_ok=True); (output / "assets").mkdir(exist_ok=True)
+    global OUT_DIR; OUT_DIR = output; load_shots()
     for name in ("index.html", "app.js", "style.css", "project-style.css", "v03-style.css", "v04-style.css"): shutil.copy2(REFERENCE / name, output / name)
     (output / "archive-fix.css").write_text(FIX_CSS, encoding="utf-8"); (output / "archive-fix.js").write_text(FIX_JS, encoding="utf-8")
     for index, conv in enumerate(conversations, 1):
@@ -366,7 +412,7 @@ def polish(output: Path) -> None:
     app = rep(app, 'card.append(sym,body);frag.append(card);', 'card.append(sym,body);card.style.cursor="pointer";card.addEventListener("click",e=>{if(e.target.closest("a,button,input,select,textarea,label"))return;location.href=a.href;});frag.append(card);')  # 2026-12-11: 카드 어디를 눌러도 대화 열기
     (output / "app.js").write_text(app, encoding="utf-8")
     css = output / "archive-fix.css"
-    css.write_text(css.read_text(encoding="utf-8") + "\n.project-indicator.src-claude{background:#fff0dc;color:#9a4c08;border-color:#f0c58a}.source-badge{margin-right:4px}\n", encoding="utf-8")
+    css.write_text(css.read_text(encoding="utf-8") + "\n.project-indicator.src-claude{background:#fff0dc;color:#9a4c08;border-color:#f0c58a}.source-badge{margin-right:4px}.claude-file{margin:8px 0;padding:8px 12px;border:1px dashed #d8c3a5;border-radius:10px;background:#fffaf3;color:#7a5a2e;font-size:13px}\n", encoding="utf-8")
     print(json.dumps({"polish": "ok", "total": total, "chatgpt": g, "claude": c}, ensure_ascii=False))
 
 
