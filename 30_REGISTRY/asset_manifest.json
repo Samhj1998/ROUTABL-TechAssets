@@ -3842,6 +3842,54 @@
       "sha256": "f3624cbb747d5b116a1eb158d160307a21ccef08477d06da1fc94d908e95783c",
       "title": "Mac GUI 앱이 adb를 못 찾을 때 — /opt/homebrew/bin 링크, USB 디버깅, 권한 창 바로 열기",
       "version": "1.0.0"
+    },
+    {
+      "asset_id": "MAC-OCR-PDFVISION-01",
+      "bytes": 971,
+      "captured_at_kst": "2026-12-11T19:45:00+09:00",
+      "copy_in_managed_repository": "YES",
+      "managed_local_copy_path": "/Users/yongho/ROUTABL-TechAssets/40_WORKING/mac/MAC_VISION_PDF_OCR.md",
+      "observation": "VERIFIED_LIVE_CASE_20261211_SCAN_TEXT_LEDGER_60",
+      "observed_original_path": "~/Digitopia/도구/스캔글자/pdfocr.swift",
+      "sha256": "94b70235a52f56bf650a84eed339eb0627e65992d1ce2a3b478b013437990fba",
+      "title": "Mac 기본 글자 인식(Vision+PDFKit)으로 PDF·스캔 이미지 글자 꺼내기 — pdfocr",
+      "version": "1.0.0"
+    },
+    {
+      "asset_id": "MAC-OCR-PDFVISION-01-SRC",
+      "bytes": 1705,
+      "captured_at_kst": "2026-12-11T19:45:00+09:00",
+      "copy_in_managed_repository": "YES",
+      "managed_local_copy_path": "/Users/yongho/ROUTABL-TechAssets/40_WORKING/mac/MAC_VISION_PDF_OCR.swift",
+      "observation": "VERIFIED_LIVE_CASE_20261211_SCAN_TEXT_LEDGER_60",
+      "observed_original_path": "~/Digitopia/도구/스캔글자/pdfocr.swift",
+      "sha256": "b185bd4a388b5530ecadb0ee696e375eaaaf4b37b795a2e190e49db81f2fe18b",
+      "title": "pdfocr 소스(Swift) — MAC-OCR-PDFVISION-01의 실행 파일 원본",
+      "version": "1.0.0"
+    },
+    {
+      "asset_id": "MAC-TEXT-MDIMPORT-01",
+      "bytes": 1378,
+      "captured_at_kst": "2026-12-11T19:45:00+09:00",
+      "copy_in_managed_repository": "YES",
+      "managed_local_copy_path": "/Users/yongho/ROUTABL-TechAssets/40_WORKING/mac/MAC_MDIMPORT_TEXT_EXTRACT.md",
+      "observation": "VERIFIED_LIVE_CASE_20261211_WORK_DOC_LEDGER",
+      "observed_original_path": "~/Digitopia/도구/문서장부/worktag.py#md_text",
+      "sha256": "95fdb0310513dd6ab7d16229be0f42fd8a2e352f2c7ad731b54746bf4186a825",
+      "title": "옛 PPT·HWP 글자 꺼내기 — LibreOffice 없이 mdimport(Spotlight 읽기 도구), stderr·\\U 이스케이프 함정",
+      "version": "1.0.0"
+    },
+    {
+      "asset_id": "NAS-SMB-NFCNFD-01",
+      "bytes": 901,
+      "captured_at_kst": "2026-12-11T19:45:00+09:00",
+      "copy_in_managed_repository": "YES",
+      "managed_local_copy_path": "/Users/yongho/ROUTABL-TechAssets/40_WORKING/mac/NAS_SMB_HANGUL_NFC_NFD.md",
+      "observation": "VERIFIED_LIVE_CASE_20261211_PRIVATE_SCAN",
+      "observed_original_path": "~/Digitopia/도구/스캔글자/scanocr.py#real",
+      "sha256": "86afb8631dade6acd31d7b6b40d82e1bd945ba2ccf892ab1293fa67d5506d560",
+      "title": "NAS(SMB) 한글 파일 이름 NFC/NFD 섞임으로 '없는 파일' 오류 — real() 세 표기 확인",
+      "version": "1.0.0"
     }
   ],
   "unresolved": [
