@@ -410,6 +410,7 @@ def polish(output: Path) -> None:
     app = rep(app, 'labels.append(status,group);', 'if(ch.source==="Claude")labels.append(status);else labels.append(status,group);')
     app = rep(app, 'diff.textContent=!c.project_id?', 'diff.textContent=ch.source==="Claude"?"Claude 공식 내보내기 · 대화 페이지에서 \'Claude에서 이 채팅 열기\'로 원래 채팅 이동":!c.project_id?')
     app = rep(app, 'card.append(sym,body);frag.append(card);', 'card.append(sym,body);card.style.cursor="pointer";card.addEventListener("click",e=>{if(e.target.closest("a,button,input,select,textarea,label"))return;location.href=a.href;});frag.append(card);')  # 2026-12-11: 카드 어디를 눌러도 대화 열기
+    app = 'if(/^#open=/.test(location.hash)){location.replace(decodeURIComponent(location.hash.slice(6)));}\n' + app  # 2026-12-11: index.html#open=chats/파일 → 그 대화로 (Safari가 위 폴더까지 읽게 목록을 거쳐 엶)
     (output / "app.js").write_text(app, encoding="utf-8")
     css = output / "archive-fix.css"
     css.write_text(css.read_text(encoding="utf-8") + "\n.project-indicator.src-claude{background:#fff0dc;color:#9a4c08;border-color:#f0c58a}.source-badge{margin-right:4px}.claude-file{margin:8px 0;padding:8px 12px;border:1px dashed #d8c3a5;border-radius:10px;background:#fffaf3;color:#7a5a2e;font-size:13px}\n", encoding="utf-8")
