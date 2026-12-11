@@ -262,6 +262,10 @@ def load_shots() -> None:
     SHOTS.sort()
 
 
+def sent_ts_of(shot: Path) -> float:
+    return next(ts for ts, f in SHOTS if f == shot)
+
+
 def claude_files_html(files: list[tuple[str, str]], message: dict, who: str) -> str:
     out, sent = "", iso_timestamp(message.get("created_at"))
     for kind, name in files:
@@ -270,9 +274,10 @@ def claude_files_html(files: list[tuple[str, str]], message: dict, who: str) -> 
             cands = [(sent - ts, f) for ts, f in SHOTS if 0 <= sent - ts <= SHOT_WINDOW and f not in USED_SHOTS]
             if cands: shot = min(cands)[1]; USED_SHOTS.add(shot)
         if shot is not None:
-            target = OUT_DIR / "assets" / "claude-shots" / shot.name
+            safe = "shot-" + dt.datetime.fromtimestamp(sent_ts_of(shot), dt.timezone(dt.timedelta(hours=9))).strftime("%Y%m%d-%H%M%S") + shot.suffix.lower()  # 한글 파일명(자모 분해)은 Safari가 못 찾음 → 영문 이름으로
+            target = OUT_DIR / "assets" / "claude-shots" / safe
             target.parent.mkdir(parents=True, exist_ok=True); shutil.copy2(shot, target)
-            href = "../assets/claude-shots/" + html.escape(shot.name, quote=True)
+            href = "../assets/claude-shots/" + safe
             out += '<div class="attachment-area"><a class="attachment-card" href="' + href + '" target="_blank" rel="noopener"><img loading="lazy" src="' + href + '" alt="캡처"><span class="attachment-label">캡처 연결(시각으로 추정) · ' + html.escape(shot.name) + "</span></a></div>"
         elif kind == "image":
             out += '<div class="claude-file">📷 사진 1장 · Claude 내보내기에 원본 없음' + (" · " + html.escape(name) if name else "") + "</div>"
