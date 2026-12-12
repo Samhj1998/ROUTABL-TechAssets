@@ -25,4 +25,6 @@
 |---|---|---|
 | launchd 서비스가 종료 코드 78로 바로 꺼짐, 로그 없음 | WorkingDirectory·로그 파일을 외장 SSD(/Volumes)에 둠 → launchd가 못 엶 | 작업 폴더는 홈, 로그는 `~/Library/Logs/qwen4router.log`. 모델 파일은 외장에 있어도 됨 |
 | 새 작업이 가드에 안 잡혀 메모리 9%·스왑 증가 | 옛 작업의 "멈춤 중" 표시 파일이 남아 가드가 이미 멈춘 걸로 착각 | 작업 시작 스크립트에서 `paused` 표시를 먼저 지움(MAC-JOB-PAUSE-01 보완) |
-| Open WebUI 모델 설정 스크립트가 `Static asset source directory not found`로 중단 | Open WebUI 업데이트 뒤 외부에서 config 모듈 import 시 경로 확인 실패 | 미해결 — 모델 1개 등록은 성공, 스크립트 수정은 할 일 |
+| Open WebUI 모델 설정 스크립트가 `Static asset source directory not found`로 중단 | Open WebUI 업데이트 뒤 외부에서 config 모듈 import 시 경로 확인 실패 | 실행 때 `FRONTEND_BUILD_DIR=<site-packages>/open_webui/frontend`와 `WEBUI_SECRET_KEY=$(cat ~/.open-webui/.webui_secret_key)`를 함께 지정하면 해결 |
+| 요일·'다음 주' 범위를 틀림(12/14를 일요일로 등) | 로컬 모델은 요일 계산에 약함, {{CURRENT_WEEKDAY}}만으론 부족 | 전역 필터 `date_table.py`(register_function.py로 등록)가 매 질문에 지난주~다다음 주 범위와 날짜·요일 표를 넣음 → 시험 통과 |
+| 러시아어·한자가 한두 글자 섞임 | Qwen 계열의 언어 섞임 버릇 | 라우터 샘플링 temp 0.6·top-k 20·top-p 0.8·min-p 0.05 + 지시문 '한글로만' |
