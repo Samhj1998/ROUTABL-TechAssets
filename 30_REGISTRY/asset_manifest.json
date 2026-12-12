@@ -3926,6 +3926,30 @@
       "sha256": "2f7c86a9296a1f0e822e8bb3320acf156f8f7fc46716378bef0b8f6d750f6002",
       "title": "AI 가드: 백업·메모리·스왑 쓰기 조건으로 로컬 AI 대량 작업을 멈춰 SSD 스왑 방지(30B 모델 기준값 근거)",
       "version": "1.0.0"
+    },
+    {
+      "asset_id": "LOCALAI-LLAMA-LAZY-01",
+      "bytes": 2394,
+      "captured_at_kst": "2026-12-12T13:30:00+09:00",
+      "copy_in_managed_repository": "YES",
+      "managed_local_copy_path": "/Users/yongho/ROUTABL-TechAssets/40_WORKING/local-ai/LLAMA_LAZY_ENGRAM.md",
+      "observation": "VERIFIED_LIVE_CASE_20261212_QWEN4",
+      "observed_original_path": "/Users/yongho/ROUTABL-TechAssets/40_WORKING/local-ai/LLAMA_LAZY_ENGRAM.md",
+      "sha256": "87f81268588959622e7f0d693b785cce54ce54c3b4aa24290186392a19b52926",
+      "title": "메모리보다 큰 모델: 사전(Engram/PLE)은 SSD에 두고 본체만 올리기 — llama.cpp --lazy-mode (Qwen4 Q4 36GB→22GB)",
+      "version": "1.0.0"
+    },
+    {
+      "asset_id": "LOCALAI-LLAMA-ROUTER-01",
+      "bytes": 2662,
+      "captured_at_kst": "2026-12-12T13:30:00+09:00",
+      "copy_in_managed_repository": "YES",
+      "managed_local_copy_path": "/Users/yongho/ROUTABL-TechAssets/40_WORKING/local-ai/LLAMA_ROUTER_OWUI.md",
+      "observation": "VERIFIED_LIVE_CASE_20261212_QWEN4",
+      "observed_original_path": "/Users/yongho/ROUTABL-TechAssets/40_WORKING/local-ai/LLAMA_ROUTER_OWUI.md",
+      "sha256": "817338cef9df715b55c31c8815bc462138fb2f9eb29aa1f79e202575d6bcdb27",
+      "title": "llama.cpp 라우터를 Mac 서비스로 — 부르면 켜고 5분 쉬면 내림, Open WebUI 연결·launchd 외장 경로 종료코드 78",
+      "version": "1.0.0"
     }
   ],
   "unresolved": [
