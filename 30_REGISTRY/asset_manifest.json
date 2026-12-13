@@ -3950,6 +3950,30 @@
       "sha256": "817338cef9df715b55c31c8815bc462138fb2f9eb29aa1f79e202575d6bcdb27",
       "title": "llama.cpp 라우터를 Mac 서비스로 — 부르면 켜고 5분 쉬면 내림, Open WebUI 연결·launchd 외장 경로 종료코드 78",
       "version": "1.0.0"
+    },
+    {
+      "asset_id": "LOCALAI-EMBED-LLAMACPP-01",
+      "bytes": 1157,
+      "captured_at_kst": "2026-12-13T21:58:00+09:00",
+      "copy_in_managed_repository": "YES",
+      "managed_local_copy_path": "/Users/yongho/ROUTABL-TechAssets/40_WORKING/localai/LOCALAI_EMBED_LLAMACPP.md",
+      "observation": "VERIFIED_LIVE_SETUP_20261213",
+      "observed_original_path": "/Users/yongho/ROUTABL-TechAssets/40_WORKING/localai/LOCALAI_EMBED_LLAMACPP.md",
+      "sha256": "e30b26658054e232ae342f371b74c800aee8e945fb084308c3b496cd27901af0",
+      "title": "Ollama 없이 임베딩 모델 llama-server 직접 실행(blob 찾기·cls 풀링·정규화 시 일치도 1.0)·상시 LaunchAgent",
+      "version": "1.0.0"
+    },
+    {
+      "asset_id": "SEARCH-SEMANTIC-AUTOLINK-01",
+      "bytes": 1227,
+      "captured_at_kst": "2026-12-13T21:58:00+09:00",
+      "copy_in_managed_repository": "YES",
+      "managed_local_copy_path": "/Users/yongho/ROUTABL-TechAssets/40_WORKING/search/ASSET_SEMANTIC_AUTOLINK.md",
+      "observation": "VERIFIED_LIVE_SETUP_20261213",
+      "observed_original_path": "/Users/yongho/ROUTABL-TechAssets/40_WORKING/search/ASSET_SEMANTIC_AUTOLINK.md",
+      "sha256": "5b41b4bbba2641e8306f994a912cd60786126c90879d71e15c9def7a4f78a981",
+      "title": "작업 문장→관련 기술자산 3개 자동 연결(/api/semantic·assetfind·AGENTS.md·증분 갱신)과 10문장 품질 시험법",
+      "version": "1.0.0"
     }
   ],
   "unresolved": [
