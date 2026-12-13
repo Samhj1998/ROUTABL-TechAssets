@@ -655,8 +655,39 @@ def refresh_worker():
         db.close()
         os.replace(tmp, DB)
         REFRESH.update(state="complete", error=None)
+        try:  # 뜻 검색 벡터 증분 갱신 (2026-12-13) — 8091 임베딩 서버가 꺼져 있으면 실패만 기록
+            sem = Path.home() / "ROUTABL-TechAssets/80_RUNTIME/SEMANTIC_V1"
+            subprocess.Popen([sys.executable, str(sem / "embed_chunks.py")], cwd=str(sem),
+                             env=dict(os.environ, EMBED_URL="http://127.0.0.1:8091/v1/embeddings"),
+                             stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        except OSError:
+            pass
     except Exception as e:  # noqa: BLE001
         REFRESH.update(state="failed", error=type(e).__name__ + ": " + str(e)[:200])
+
+
+SEM = {"mt": None, "rows": None, "meta": None}
+
+
+def semantic(q, k=3):
+    """뜻 검색 (2026-12-13): 작업 문장 → 관련 기술자산 상위 k개. 도구: SEMANTIC_V1/semantic_find.py"""
+    if not q.strip():
+        raise ValueError("q가 비었습니다")
+    sem = Path.home() / "ROUTABL-TechAssets/80_RUNTIME/SEMANTIC_V1"
+    if str(sem) not in sys.path:
+        sys.path.insert(0, str(sem))
+    import semantic_find as S
+    mt = ((sem / "vec_v1.sqlite").stat().st_mtime, DB.stat().st_mtime)
+    if SEM["mt"] != mt:
+        rows, meta = S.load()
+        SEM.update(mt=mt, rows=rows, meta=meta)
+    hits = S.find(q, max(1, min(int(k), 10)), SEM["rows"], SEM["meta"])
+    assets = asset_map()
+    for h in hits:
+        aid = next((a for _, a in assets.get(h["p"], []) if a), None)
+        if aid:
+            h["a"] = aid
+    return {"q": q, "hits": hits}
 
 
 # ---------------------------------------------------------------- HTTP
@@ -719,6 +750,14 @@ class App(BaseHTTPRequestHandler):
                 except OSError:
                     pass
                 return self.send(200, json.dumps(r, ensure_ascii=False, separators=(",", ":")))
+            if u.path == "/api/semantic":
+                r = semantic(a.get("q", ""), a.get("k", 3))
+                try:
+                    with open(Path(__file__).with_name("find.log"), "a", encoding="utf-8") as f:
+                        f.write("%s\tsemantic\t%d\t%s\n" % (time.strftime("%Y-%m-%d %H:%M:%S"), len(r["hits"]), a.get("q", "").replace("\t", " ")))
+                except OSError:
+                    pass
+                return self.send(200, json.dumps(r, ensure_ascii=False, separators=(",", ":")))
             if u.path == "/api/chunk":
                 return self.send(200, chunk(a.get("id", "0"), min(int(a.get("n", 0)), 2)), "text/plain; charset=utf-8")
             if u.path == "/api/lines":
@@ -757,6 +796,7 @@ HELP = """라우터블 기술자산 검색 v1.8 — AI용 사용법 (토큰 절�
 2) GET /api/chunk?id=조각ID[&n=1]  → 그 조각 원문만 (n=1이면 앞뒤 1조각 포함). 첫 줄: 경로:줄 @SHA | 자산ID
 3) GET /api/lines?p=경로&L=120-180 → 원본 파일의 줄 범위 (조각 경계가 잘렸을 때, 최대 120줄)
 4) GET /api/status → 색인 상태
+5) GET /api/semantic?q=작업 문장&k=3 → 뜻 검색(단어가 달라도 뜻이 비슷한 기술자산). 작업 시작 때 이것부터.
 원칙: find로 위치를 고르고, 필요한 조각만 chunk로 읽는다. 파일 전체를 읽지 않는다.
 """
 
