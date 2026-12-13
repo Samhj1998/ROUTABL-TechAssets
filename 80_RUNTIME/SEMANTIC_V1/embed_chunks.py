@@ -16,11 +16,11 @@ def log(msg):
     print(line, flush=True)
     with open(LOG, "a") as f: f.write(line + "\n")
 
-ALT = os.environ.get("EMBED_URL")  # 예: http://127.0.0.1:8091/v1/embeddings (llama-server, Ollama 고장 시 우회, 12-13)
+ALT = os.environ.get("EMBED_URL")  # 예: http://127.0.0.1:8090/v1/embeddings (라우터 bge-m3-embed, 12-13) (llama-server, Ollama 고장 시 우회, 12-13)
 
 def embed(texts):
     if ALT:
-        req = urllib.request.Request(ALT, json.dumps({"input": texts}).encode(), {"Content-Type": "application/json"})
+        req = urllib.request.Request(ALT, json.dumps({"model": "bge-m3-embed", "input": texts}).encode(), {"Content-Type": "application/json"})
         with urllib.request.urlopen(req, timeout=300) as r:
             out = [d["embedding"] for d in sorted(json.load(r)["data"], key=lambda d: d["index"])]
         return [[x / (sum(y * y for y in e) ** 0.5 or 1) for x in e] for e in out]

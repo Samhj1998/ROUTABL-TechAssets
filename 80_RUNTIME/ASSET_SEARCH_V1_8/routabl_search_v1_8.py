@@ -655,10 +655,10 @@ def refresh_worker():
         db.close()
         os.replace(tmp, DB)
         REFRESH.update(state="complete", error=None)
-        try:  # 뜻 검색 벡터 증분 갱신 (2026-12-13) — 8091 임베딩 서버가 꺼져 있으면 실패만 기록
+        try:  # 뜻 검색 벡터 증분 갱신 (2026-12-13) — 8090 라우터(bge-m3-embed, 12-13)가 꺼져 있으면 실패만 기록
             sem = Path.home() / "ROUTABL-TechAssets/80_RUNTIME/SEMANTIC_V1"
             subprocess.Popen([sys.executable, str(sem / "embed_chunks.py")], cwd=str(sem),
-                             env=dict(os.environ, EMBED_URL="http://127.0.0.1:8091/v1/embeddings"),
+                             env=dict(os.environ, EMBED_URL="http://127.0.0.1:8090/v1/embeddings"),
                              stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
         except OSError:
             pass

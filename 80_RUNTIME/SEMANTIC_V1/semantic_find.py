@@ -1,15 +1,15 @@
 #!/usr/bin/env python3
 """기술자산 뜻 검색 (12-13): 작업 문장 → 관련 기술자산 조각 상위 k개(파일 중복 제거).
 범위: TA::(기술자산)만. 잡음 제외: 영수증·시험 케이스·예전 판·JSON 증거.
-사용: python3 semantic_find.py "작업 문장" [k]   환경변수 EMBED_URL(기본 llama-server 8091)
+사용: python3 semantic_find.py "작업 문장" [k]   환경변수 EMBED_URL(기본 llama.cpp 라우터 8090의 bge-m3-embed, 12-13: 장부 모델과 번갈아 올림)
 """
 import sqlite3, array, json, math, os, re, sys, urllib.request
 R = os.path.expanduser("~/ROUTABL-TechAssets/80_RUNTIME/")
-URL = os.environ.get("EMBED_URL", "http://127.0.0.1:8091/v1/embeddings")
+URL = os.environ.get("EMBED_URL", "http://127.0.0.1:8090/v1/embeddings")
 NOISE = re.compile(r"RECEIPT|/cases/|_superseded|_archive|_history_archive|_to_delete|\.json$|\.lock$", re.I)
 
 def embed(t):
-    req = urllib.request.Request(URL, json.dumps({"input": [t]}).encode(), {"Content-Type": "application/json"})
+    req = urllib.request.Request(URL, json.dumps({"model": "bge-m3-embed", "input": [t]}).encode(), {"Content-Type": "application/json"})
     e = json.load(urllib.request.urlopen(req, timeout=60))["data"][0]["embedding"]
     n = math.sqrt(sum(x * x for x in e)) or 1
     return [x / n for x in e]
