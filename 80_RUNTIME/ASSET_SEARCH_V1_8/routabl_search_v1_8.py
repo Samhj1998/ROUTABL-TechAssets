@@ -712,7 +712,13 @@ class App(BaseHTTPRequestHandler):
                 n = secrets.token_urlsafe(12)
                 return self.send(200, PAGE.replace("__N__", n).replace("__T__", TOKEN), "text/html; charset=utf-8", n)
             if u.path == "/api/find":
-                return self.send(200, json.dumps(find(a.get("q", ""), a.get("k", 5), a.get("scope", "all")), ensure_ascii=False, separators=(",", ":")))
+                r = find(a.get("q", ""), a.get("k", 5), a.get("scope", "all"))
+                try:  # 검색 기록: 활용률 측정용 (2026-12-13)
+                    with open(Path(__file__).with_name("find.log"), "a", encoding="utf-8") as f:
+                        f.write("%s\t%s\t%s\t%s\n" % (time.strftime("%Y-%m-%d %H:%M:%S"), a.get("scope", "all"), r.get("n", "") if isinstance(r, dict) else "", a.get("q", "").replace("\t", " ")))
+                except OSError:
+                    pass
+                return self.send(200, json.dumps(r, ensure_ascii=False, separators=(",", ":")))
             if u.path == "/api/chunk":
                 return self.send(200, chunk(a.get("id", "0"), min(int(a.get("n", 0)), 2)), "text/plain; charset=utf-8")
             if u.path == "/api/lines":
