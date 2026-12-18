@@ -3974,6 +3974,18 @@
       "sha256": "5b41b4bbba2641e8306f994a912cd60786126c90879d71e15c9def7a4f78a981",
       "title": "작업 문장→관련 기술자산 3개 자동 연결(/api/semantic·assetfind·AGENTS.md·증분 갱신)과 10문장 품질 시험법",
       "version": "1.0.0"
+    },
+    {
+      "asset_id": "FAIL-SOFT-RETRY-01",
+      "bytes": 2362,
+      "captured_at_kst": "2026-12-18T09:24:00+09:00",
+      "copy_in_managed_repository": "YES",
+      "managed_local_copy_path": "/Users/yongho/ROUTABL-TechAssets/40_WORKING/ops/FAIL_SOFT_RETRY_THEN_RECORD.md",
+      "observation": "VERIFIED_LIVE_SETUP_20261218",
+      "observed_original_path": "/Users/yongho/ROUTABL-TechAssets/40_WORKING/ops/FAIL_SOFT_RETRY_THEN_RECORD.md",
+      "sha256": "486ce9c693eb3dca64c721ccaa771c43b407d149cf1dac3cfd2632fa92f79eef",
+      "title": "멈춤 대신 몇 번 시도→오류 기록→계속: Finder SMB soft=yes(11-22)·문서장부 깨진 파일 별도 실행 3회 후 「읽기 오류」(12-18)",
+      "version": "1.0.0"
     }
   ],
   "unresolved": [
