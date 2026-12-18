@@ -28,7 +28,13 @@
 - 시험: 정상 파일 꺼내기 성공, 제한 0.01초로 3회 실패 → 오류 반환 확인.
 - 기록: Digitopia 커밋 256f154
 
-## 다시 쓸 때 (파이썬 뼈대)
+## 공용 부품 (2026-12-18) — 새로 짜지 말고 이걸 불러 쓴다
+- 위치: `~/Digitopia/도구/공통/safe_run.py` (Digitopia 커밋으로 관리)
+- `run_isolated(args, tries=3, sec=300)`: 따로 띄워 실행 → (출력, 오류이유)
+- `retry(fn, tries=3, wait=30)`: 같은 프로그램 안 일시 오류 재시도 → (값, 오류이유)
+- 쓰는 곳: 문서장부 `worktag.py`(파일 읽기), 사진태그 `tagger.py`(AI 태그, 실패 시 「태그 오류」 기록)
+
+## 참고용 뼈대 (부품 내부와 같음)
 ```python
 def safe_run(args, tries=3, sec=300):
     err = ""
